@@ -28,7 +28,6 @@ const FIELDS = ["name", "email", "company", "message"] as const;
 function RequestAccess() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<AccessRequestErrors>({});
-  const [sentTo, setSentTo] = useState("");
 
   const clearError = (field: keyof AccessRequestErrors) => {
     setErrors((current) => {
@@ -63,7 +62,6 @@ function RequestAccess() {
     setStatus("sending");
     try {
       await sendAccessRequest(data);
-      setSentTo(data.email);
       setStatus("sent");
     } catch (error) {
       console.error("access request not sent:", error);
@@ -86,7 +84,7 @@ function RequestAccess() {
           <div className="access-done" role="status">
             <h2>We have your request</h2>
             <p>
-              Our reply will go to {sentTo}. Wrong address? Write to{" "}
+              Our reply will go to the email address you gave us. Wrong address? Write to{" "}
               <a className="inline-link" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
